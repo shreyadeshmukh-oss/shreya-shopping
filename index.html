@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shop</title>
+</head>
+<body>
+
+<h1>Shopping Page</h1>
+
+<h2>Product 1 - $10</h2>
+<button onclick="addToCart('Product 1', 10)">Add to Cart</button>
+
+<h2>Product 2 - $20</h2>
+<button onclick="addToCart('Product 2', 20)">Add to Cart</button>
+
+<br><br>
+<a href="cart.html">Go to Cart</a>
+
+<script>
+function addToCart(name, price) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push({ name, price });
+  localStorage.setItem('cart', JSON.stringify(cart));
+  alert("Added to cart");
+}
+</script>
+
+</body>
+</html>

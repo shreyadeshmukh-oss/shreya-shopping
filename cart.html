@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+</head>
+<body>
+
+<h1>Your Cart</h1>
+
+<div id="cart"></div>
+<h2 id="total"></h2>
+
+<button onclick="clearCart()">Clear Cart</button>
+<br><br>
+<a href="index.html">Back to Shop</a>
+
+<script>
+function loadCart() {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let total = 0;
+  let output = "";
+
+  cart.forEach(item => {
+    total += item.price;
+    output += item.name + " - $" + item.price + "<br>";
+  });
+
+  document.getElementById("cart").innerHTML = output;
+  document.getElementById("total").innerText = "Total: $" + total;
+}
+
+function clearCart() {
+  localStorage.removeItem('cart');
+  loadCart();
+}
+
+loadCart();
+</script>
+
+</body>
+</html>
